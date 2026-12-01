@@ -66,7 +66,7 @@ onMounted(() => {
 
     <section class="math-section" id="math-island">
       <div class="section-heading"><div><span class="section-kicker">THE QUADRATIC ISLAND</span><h2>二次方程式探索島</h2><p>走訪五個學習站點，從方程式出發，最後用圖形解開謎題。</p></div><span class="island-badge">✦ 5 個站點</span></div>
-      <div class="map-toolbar"><span><i></i> 風格化低多邊形海島 · 夜航模式</span><div class="map-controls"><button type="button" @click="$refs.map?.zoomOut()" aria-label="縮小地圖">−</button><button type="button" @click="$refs.map?.zoomIn()" aria-label="放大地圖">＋</button><button type="button" @click="$refs.map?.rotate()">⟳ 旋轉</button></div></div>
+      <div class="map-toolbar"><span><i></i> 風格化低多邊形海島 · 夜航模式</span><div class="map-controls"><button type="button" @click="zoomOut" aria-label="縮小地圖">−</button><button type="button" @click="zoomIn" aria-label="放大地圖">＋</button><button type="button" @click="rotate">⟳ 旋轉</button></div></div>
       <div ref="map" class="island-scene">
         <div class="stars-layer" aria-hidden="true"><i v-for="n in 25" :key="n" :style="{ left: `${(n * 37) % 100}%`, top: `${(n * 53) % 70}%`, animationDelay: `${n % 4}s` }"></i></div>
         <div class="moon"></div><div class="sea-grid"></div>
