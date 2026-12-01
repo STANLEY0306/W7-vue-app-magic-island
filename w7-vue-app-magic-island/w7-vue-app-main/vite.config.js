@@ -6,7 +6,7 @@ import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
 export default defineConfig({
-  base: '/w7-vue-app/',
+  base: '/W7-vue-app-magic-island/',
   plugins: [
     vue(),
     vueDevTools(),
