@@ -7,51 +7,26 @@ import TabBar from './components/TabBar.vue'
 import TrickSection from './components/TrickSection.vue'
 import AskForm from './components/AskForm.vue'
 import AskMagic from './components/AskMagic.vue'
-import MagicIsland from './components/MagicIsland.vue'
 import { initCardTrick21, initNumberTrick, initBirthdayTrick } from './tricks.js'
 
-/* ===== 模擬資料：每個陣列都用 v-for 傳給對應的元件 ===== */
 const links = [
-  { href: '#island', text: '魔術島' },
-  { href: '#table', text: '試玩魔術' },
-  { href: '#practice', text: '學習與練習' },
-  { href: '#ask', text: '提問' },
-  { href: '#ai', text: '問老師' },
+  { href: '#world', text: '魔法世界' },
+  { href: '#math-island', text: '數學探索島' },
+  { href: '#table', text: '互動魔術' },
+  { href: '#practice', text: '練習紀錄' },
 ]
-
-const resources = [
-  {
-    id: 1,
-    title: '推薦學習的地方',
-    text: '想學魔術，可以到這個 YouTube 頻道看看，跟著影片一步一步練。',
-    href: 'https://www.youtube.com/@magicchani',
-    linkText: '前往 @magicchani 頻道',
-  },
-]
-
-// 練習紀錄可選的手法（傳給 PracticeLog 當選項）
-const moves = [
-  { id: 'shuffle', name: '洗牌' },
-  { id: 'cut', name: '切牌' },
-  { id: 'switch', name: '換牌' },
-  { id: 'fan', name: '展牌' },
-]
-
+const active = ref('trick')
 const tricks = [
-  { id: 'trick', prefix: 'trick', name: '心電感應猜牌', tag: '21 張牌', title: '心電感應猜牌', lead: '不用說出你選了哪一張，我來猜猜看。' },
-  { id: 'number', prefix: 'num', name: '心靈猜數字', tag: '1 到 63', title: '心靈猜數字', lead: '想一個數字，我不問你是多少，也猜得到。' },
-  { id: 'birthday', prefix: 'bd', name: '猜你的生日', tag: '月與日', title: '猜你的生日', lead: '不用告訴我你的生日，我先猜月份，再猜日期。' },
+  { id: 'trick', prefix: 'trick', name: '21 張牌', tag: '心電感應', title: '21 張牌：心電感應猜牌', lead: '在心裡選一張牌，跟著三輪提示找出它。' },
+  { id: 'number', prefix: 'num', name: '猜數字', tag: '1 到 63', title: '二進位讀心術', lead: '想一個 1 到 63 的數字，看看二進位如何幫魔法師讀心。' },
+  { id: 'birthday', prefix: 'bd', name: '猜生日', tag: '月份與日期', title: '生日讀心術', lead: '回答卡片上的問題，讓數字揭開你的生日。' },
 ]
+const moves = [
+  { id: 'shuffle', name: '洗牌' }, { id: 'cut', name: '切牌' },
+  { id: 'switch', name: '假切' }, { id: 'fan', name: '展牌' },
+]
+const resources = [{ id: 1, title: '魔術練習靈感', text: '從簡單的牌卡技巧開始，練習節奏、觀察與表演。', href: 'https://www.youtube.com/@magicchani', linkText: '前往 @magicchani' }]
 
-const active = ref('trick') // 目前選中的魔術，由 TabBar 用 v-model 綁定
-
-// 島上點選魔術：切換分頁並捲到魔術桌
-function goTrick(id) {
-  active.value = id
-  document.getElementById('table')?.scrollIntoView({ behavior: 'smooth' })
-}
-
-// 三個魔術的畫面由 TrickSection 畫出空殼（用 v-show 保持在 DOM），畫面就緒後啟動各自的邏輯
 onMounted(() => {
   initCardTrick21()
   initNumberTrick()
@@ -60,127 +35,81 @@ onMounted(() => {
 </script>
 
 <template>
-  <SiteNav brand="變魔術日記" :links="links" />
-
-  <header class="hero" id="top">
+  <SiteNav brand="魔法島｜探索與練習" :links="links" />
+  <header class="hero combined-hero" id="top">
     <div class="hero-inner">
       <div class="hero-text">
-        <span class="eyebrow-mark" aria-hidden="true">
-          <svg viewBox="0 0 34 34" fill="none"><path d="M17 2 L20.5 13.5 L32 17 L20.5 20.5 L17 32 L13.5 20.5 L2 17 L13.5 13.5 Z" fill="currentColor"/></svg>
-        </span>
-        <h1>我的興趣：變魔術</h1>
-        <p class="subtitle">一副撲克牌，就是一整個舞台</p>
+        <span class="eyebrow-mark" aria-hidden="true">✦</span>
+        <p class="world-kicker">MAGIC ISLAND · LEARN BY EXPLORING</p>
+        <h1>歡迎來到魔法島</h1>
+        <p class="subtitle">讓好奇心帶路，從魔術走進數學的奇幻世界。</p>
         <div class="divider"></div>
-        <a class="hero-cta" href="#table">直接來玩一個</a>
+        <a class="hero-cta" href="#math-island">登上數學探索島</a>
       </div>
-        <figure class="stagebox">
-          <svg viewBox="0 0 640 360" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <radialGradient id="spot" cx="50%" cy="30%" r="65%">
-                <stop offset="0%" stop-color="#3d1820" stop-opacity="0.0"/>
-                <stop offset="55%" stop-color="#3d1820" stop-opacity="0.35"/>
-                <stop offset="100%" stop-color="#3d1820" stop-opacity="0.9"/>
-              </radialGradient>
-              <linearGradient id="curtainL" x1="0" x2="1" y1="0" y2="0"><stop offset="0%" stop-color="#4a151c"/><stop offset="100%" stop-color="#5e1f27"/></linearGradient>
-              <linearGradient id="curtainR" x1="1" x2="0" y1="0" y2="0"><stop offset="0%" stop-color="#4a151c"/><stop offset="100%" stop-color="#5e1f27"/></linearGradient>
-            </defs>
-            <rect width="640" height="360" fill="#5e1f27"/>
-            <rect width="640" height="360" fill="url(#spot)"/>
-            <g opacity="0.9">
-              <rect x="0" y="0" width="70" height="360" fill="url(#curtainL)"/>
-              <rect x="570" y="0" width="70" height="360" fill="url(#curtainR)"/>
-              <g stroke="#3d141a" stroke-width="4" opacity="0.55">
-                <path d="M12 0 Q30 180 12 360"/><path d="M32 0 Q50 180 32 360"/><path d="M52 0 Q70 180 52 360"/>
-                <path d="M588 0 Q606 180 588 360"/><path d="M608 0 Q626 180 608 360"/><path d="M628 0 Q640 180 628 360"/>
-              </g>
-            </g>
-            <line x1="70" y1="300" x2="570" y2="300" stroke="#C79A3D" stroke-width="1" opacity="0.35"/>
-            <g fill="#E6C374">
-              <path d="M150 90 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
-              <path d="M470 70 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3z"/>
-              <path d="M500 150 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
-              <path d="M120 180 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z"/>
-            </g>
-            <g transform="translate(240,190)">
-              <path d="M0 90 C -6 40 4 10 20 -4 C 26 -9 34 -8 34 0 L34 40 C 60 30 66 24 78 6 C 84 -3 96 0 92 12 C 84 34 60 58 34 66 L20 90 Z" fill="#3a231a"/>
-            </g>
-            <g transform="translate(300,150)">
-              <g transform="rotate(-26)"><rect x="0" y="0" width="80" height="112" rx="6" fill="#F6EDE0" stroke="#2E1F17" stroke-width="2"/><circle cx="40" cy="56" r="10" fill="#7E2B34"/></g>
-              <g transform="rotate(-9)"><rect x="10" y="-6" width="80" height="112" rx="6" fill="#F6EDE0" stroke="#2E1F17" stroke-width="2"/><path d="M60 24 l-24 44 h48z" fill="#2E1F17"/></g>
-              <g transform="rotate(9)"><rect x="20" y="-10" width="80" height="112" rx="6" fill="#F6EDE0" stroke="#2E1F17" stroke-width="2"/><path d="M60 20 L72 42 L60 64 L48 42 Z" fill="#7E2B34"/></g>
-              <g transform="rotate(26)"><rect x="30" y="-14" width="80" height="112" rx="6" fill="#F6EDE0" stroke="#2E1F17" stroke-width="2"/><path d="M70 20 l6 12 13 2 -9 9 2 13 -12 -6 -12 6 2 -13 -9 -9 13 -2z" fill="#2E1F17"/></g>
-            </g>
-          </svg>
-          <figcaption class="caption">最喜歡的一刻：牌攤開的那零點五秒</figcaption>
-        </figure>
+      <figure class="stagebox hero-art" aria-label="魔法島與拋物線圖案">
+        <div class="hero-orbit">✦</div><div class="hero-island"><span>ƒ(x)</span></div>
+        <svg viewBox="0 0 600 260" role="img" aria-label="一道拋物線穿過星空"><path d="M55 210 Q300 -110 545 210" fill="none" stroke="#efc977" stroke-width="4"/><path d="M55 210 H545 M300 25 V235" stroke="#ffffff" stroke-opacity=".35" stroke-dasharray="5 8"/></svg>
+        <figcaption class="caption">每個公式，都是一場等待揭曉的魔法。</figcaption>
+      </figure>
     </div>
   </header>
 
-  <main>
-    <div class="stage">
-      <section class="ask" id="island" aria-labelledby="island-heading">
-        <div class="ask-intro">
-          <h2 id="island-heading">魔術島</h2>
-          <p class="lead">三個魔術各住在島上的一個光點，選一個出發吧。</p>
-        </div>
-        <MagicIsland @pick="goTrick" />
-      </section>
+  <main class="stage combined-stage" id="world">
+    <section class="world-intro">
+      <span class="section-kicker">ONE WORLD · TWO WAYS TO PLAY</span>
+      <h2>一座島，兩種探索</h2>
+      <div class="world-cards">
+        <a class="world-card" href="#table"><span class="world-icon">♠</span><span><strong>魔術練習島</strong><small>玩牌卡、猜數字，發現表演背後的巧思。</small></span><b>→</b></a>
+        <a class="world-card math-card" href="#math-island"><span class="world-icon">∿</span><span><strong>二次方程式島</strong><small>沿著海上步道，逐站解開拋物線謎題。</small></span><b>→</b></a>
+      </div>
+    </section>
 
-      <section class="table" id="table" aria-labelledby="table-heading">
-        <div class="table-side">
-          <h2 id="table-heading">魔術桌</h2>
-          <p class="lead">三個魔術，選一個來試。你只要在心裡想，剩下的交給我。</p>
-          <TabBar v-model="active" :tabs="tricks" />
-        </div>
-        <div class="table-main">
-          <TrickSection
-            v-for="t in tricks"
-            v-show="active === t.id"
-            :key="t.id"
-            :id="t.id"
-            :prefix="t.prefix"
-            :title="t.title"
-            :lead="t.lead"
-          />
-        </div>
-      </section>
+    <section class="math-section" id="math-island">
+      <div class="section-heading"><div><span class="section-kicker">THE QUADRATIC ISLAND</span><h2>二次方程式探索島</h2><p>走訪五個學習站點，從方程式出發，最後用圖形解開謎題。</p></div><span class="island-badge">✦ 5 個站點</span></div>
+      <div class="map-toolbar"><span><i></i> 風格化低多邊形海島 · 夜航模式</span><div class="map-controls"><button type="button" @click="$refs.map?.zoomOut()" aria-label="縮小地圖">−</button><button type="button" @click="$refs.map?.zoomIn()" aria-label="放大地圖">＋</button><button type="button" @click="$refs.map?.rotate()">⟳ 旋轉</button></div></div>
+      <div ref="map" class="island-scene">
+        <div class="stars-layer" aria-hidden="true"><i v-for="n in 25" :key="n" :style="{ left: `${(n * 37) % 100}%`, top: `${(n * 53) % 70}%`, animationDelay: `${n % 4}s` }"></i></div>
+        <div class="moon"></div><div class="sea-grid"></div>
+        <svg class="route-line" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><path d="M155 405 C240 350 270 250 385 285 S525 380 600 270 S730 175 840 205" fill="none" stroke="#ffe29a" stroke-width="4" stroke-dasharray="9 11"/></svg>
+        <div class="island island-one"><div class="island-top"></div><span class="tree tree-a">♣</span><span class="tree tree-b">♣</span><div class="station station-one">x²</div></div>
+        <div class="island island-two"><div class="island-top"></div><span class="tree tree-c">♣</span><span class="tree tree-d">♣</span><div class="station station-two">±</div></div>
+        <div class="island island-three"><div class="island-top"></div><span class="tree tree-e">♣</span><span class="tree tree-f">♣</span><div class="station station-three">∿</div></div>
+        <button v-for="spot in spots" :key="spot.id" class="map-pin" :class="`pin-${spot.id}`" type="button" :aria-label="`開啟第${spot.id}站：${spot.title}`" @click="selectedSpot = spot"><span>{{ String(spot.id).padStart(2,'0') }}</span><b>{{ spot.title }}</b></button>
+        <div class="map-caption"><strong>✦ 探索路線</strong><span>起點 → 方程式 → 解的祕密 → 配方法 → 判別式 → 應用挑戰</span></div>
+        <div v-if="selectedSpot" class="spot-detail"><button type="button" aria-label="關閉站點資訊" @click="selectedSpot = null">×</button><small>第 {{ selectedSpot.id }} 站 · {{ selectedSpot.unit }}</small><strong>{{ selectedSpot.title }}</strong><p>{{ selectedSpot.description }}</p></div>
+      </div>
+      <div class="map-legend"><span><i class="legend-pin"></i> 點選地圖標記查看站點</span><span>滾輪縮放 · 拖曳旋轉</span></div>
+      <div class="lesson-strip"><span v-for="spot in spots" :key="spot.id"><b>{{ String(spot.id).padStart(2,'0') }}</b>{{ spot.title }}</span></div>
+      <div class="design-notes"><article><b>場景設定</b><p>以海域中的群島呈現探索旅程，讓每個單元成為可抵達的學習站。</p></article><article><b>視覺風格</b><p>採用低多邊形島嶼、柔和星光與發光路徑，呼應魔法島的奇幻氛圍。</p></article><article><b>互動方式</b><p>可縮放、旋轉地圖並點選站點；路徑與站點提示引導學習順序。</p></article><article><b>內容動線</b><p>由方程式基本型出發，接著認識解、配方法與判別式，最後完成應用題。</p></article></div>
+    </section>
 
-      <section class="practice" id="practice" aria-labelledby="practice-heading">
-        <h2 id="practice-heading">學習與練習</h2>
-        <div class="practice-grid">
-          <div class="resources">
-            <ResourceCard
-              v-for="r in resources"
-              :key="r.id"
-              :title="r.title"
-              :text="r.text"
-              :href="r.href"
-              :link-text="r.linkText"
-            />
-          </div>
-          <PracticeLog :moves="moves" />
-        </div>
-      </section>
-
-      <section class="ask" id="ask" aria-labelledby="ask-heading">
-        <div class="ask-intro">
-          <h2 id="ask-heading">有問題，留下來</h2>
-          <p class="lead">想知道魔術怎麼練、牌怎麼選，都可以問。留下 Email 和問題，我會回覆你。</p>
-        </div>
-        <AskForm />
-      </section>
-
-      <section class="ask" id="ai" aria-labelledby="ai-heading">
-        <div class="ask-intro">
-          <h2 id="ai-heading">問問魔術老師</h2>
-          <p class="lead">這裡接的是我電腦上的本地 AI（Ollama），問它魔術怎麼練。只有在我的電腦開著 Ollama 時才能回答。</p>
-        </div>
-        <AskMagic />
-      </section>
-    </div>
+    <section class="table" id="table" aria-labelledby="table-heading"><div class="table-side"><span class="section-kicker">MAGIC PRACTICE</span><h2 id="table-heading">魔術練習桌</h2><p class="lead">挑選一個互動魔術，跟著提示試試你的觀察力。</p><TabBar v-model="active" :tabs="tricks" /></div><div class="table-main"><TrickSection v-for="t in tricks" v-show="active === t.id" :key="t.id" :id="t.id" :prefix="t.prefix" :title="t.title" :lead="t.lead" /></div></section>
+    <section class="practice" id="practice"><span class="section-kicker">KEEP DISCOVERING</span><h2>繼續探索與練習</h2><div class="practice-grid"><div class="resources"><ResourceCard v-for="r in resources" :key="r.id" :title="r.title" :text="r.text" :href="r.href" :link-text="r.linkText" /></div><PracticeLog :moves="moves" /></div></section>
+    <section class="ask"><div><span class="section-kicker">ASK THE MAGICIAN</span><h2>有問題嗎？</h2><p class="lead">把想法寄給我們，或向魔法小幫手提問。</p></div><div class="ask-tools"><AskForm /><AskMagic /></div></section>
   </main>
-
-  <footer class="sitefooter">
-    <div class="footer-inner">祝你，也遇見自己的第一個「怎麼可能」。</div>
-  </footer>
+  <footer class="sitefooter"><div class="footer-inner">魔法島 · 在遊戲與好奇心之間，找到學習的樂趣。</div></footer>
 </template>
+
+<script>
+export default {
+  data() {
+    return {
+      zoom: 1, rotation: 0, dragStart: null,
+      selectedSpot: null,
+      spots: [
+        { id: 1, title: '方程式啟航碼頭', unit: '基本概念', description: '認識 ax² + bx + c = 0 的形式，找出 a、b、c 與未知數。' },
+        { id: 2, title: '解的祕密塔', unit: '根與解', description: '理解方程式的解代表什麼，並練習用代入檢查答案。' },
+        { id: 3, title: '配方法工坊', unit: '配方法', description: '把式子整理成完全平方，逐步推導出方程式的解。' },
+        { id: 4, title: '判別式神殿', unit: '判別式', description: '運用 b² − 4ac 判斷方程式有兩個、 一個或沒有實數解。' },
+        { id: 5, title: '幾何冒險林', unit: '應用問題', description: '把生活情境化成二次方程式，完成最後的島嶼挑戰。' },
+      ],
+    }
+  },
+  methods: {
+    zoomIn() { this.zoom = Math.min(1.35, this.zoom + 0.1); this.$refs.map.style.setProperty('--map-zoom', this.zoom) },
+    zoomOut() { this.zoom = Math.max(0.8, this.zoom - 0.1); this.$refs.map.style.setProperty('--map-zoom', this.zoom) },
+    rotate() { this.rotation += 8; this.$refs.map.style.setProperty('--map-rotation', `${this.rotation}deg`) },
+  },
+}
+</script>
+
