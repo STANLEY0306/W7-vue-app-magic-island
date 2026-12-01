@@ -12,7 +12,7 @@ import { initCardTrick21, initNumberTrick, initBirthdayTrick } from './tricks.js
 
 const links = [
   { href: '#world', text: '魔法世界' },
-  { href: '#math-island', text: '3D 駕駛探索' },
+  { href: '#magic-islands', text: '魔術群島' },
   { href: '#table', text: '互動魔術' },
   { href: '#practice', text: '練習紀錄' },
 ]
@@ -33,6 +33,19 @@ onMounted(() => {
   initNumberTrick()
   initBirthdayTrick()
 })
+
+function navigateFromIsland(destination) {
+  if (destination === 'practice') {
+    document.getElementById('practice')?.scrollIntoView({ behavior: 'smooth' })
+    return
+  }
+  if (destination === 'ask') {
+    document.getElementById('ask')?.scrollIntoView({ behavior: 'smooth' })
+    return
+  }
+  active.value = destination
+  document.getElementById('table')?.scrollIntoView({ behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -43,14 +56,14 @@ onMounted(() => {
         <span class="eyebrow-mark" aria-hidden="true">✦</span>
         <p class="world-kicker">MAGIC ISLAND · LEARN BY EXPLORING</p>
         <h1>歡迎來到魔法島</h1>
-        <p class="subtitle">讓好奇心帶路，從魔術走進數學的奇幻世界。</p>
+        <p class="subtitle">開車穿越魔術群島，探索手法、讀心與舞台奇蹟。</p>
         <div class="divider"></div>
-        <a class="hero-cta" href="#math-island">發動引擎，開始探索</a>
+        <a class="hero-cta" href="#magic-islands">發動引擎，開始探索</a>
       </div>
       <figure class="stagebox hero-art" aria-label="魔法島與拋物線圖案">
-        <div class="hero-orbit">✦</div><div class="hero-island"><span>ƒ(x)</span></div>
-        <svg viewBox="0 0 600 260" role="img" aria-label="一道拋物線穿過星空"><path d="M55 210 Q300 -110 545 210" fill="none" stroke="#efc977" stroke-width="4"/><path d="M55 210 H545 M300 25 V235" stroke="#ffffff" stroke-opacity=".35" stroke-dasharray="5 8"/></svg>
-        <figcaption class="caption">每個公式，都是一場等待揭曉的魔法。</figcaption>
+        <div class="hero-orbit">✦</div><div class="hero-island"><span>♠</span></div>
+        <svg viewBox="0 0 600 260" role="img" aria-label="魔杖揮出星光"><path d="M145 205 L450 58" stroke="#efc977" stroke-width="10" stroke-linecap="round"/><path d="M450 58 l8 -33 8 29 27 9 -29 8 -9 28 -8 -29 -28 -8z M205 76 l5 15 15 5 -15 5 -5 15 -5 -15 -15 -5 15 -5z M490 175 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4z" fill="#f3dc9e"/></svg>
+        <figcaption class="caption">從一個效果開始，開啟你的魔術冒險。</figcaption>
       </figure>
     </div>
   </header>
@@ -61,19 +74,19 @@ onMounted(() => {
       <h2>一座魔法島，兩種探索方式</h2>
       <div class="world-cards">
         <a class="world-card" href="#table"><span class="world-icon">♠</span><span><strong>魔術練習島</strong><small>玩牌卡、猜數字，發現表演背後的巧思。</small></span><b>→</b></a>
-        <a class="world-card math-card" href="#math-island"><span class="world-icon">🚙</span><span><strong>二次方程式駕駛之旅</strong><small>開車穿越海上道路，親自抵達五座知識島嶼。</small></span><b>→</b></a>
+        <a class="world-card math-card" href="#magic-islands"><span class="world-icon">🚙</span><span><strong>魔術群島 3D 駕駛之旅</strong><small>開車前往讀心預言、控牌練習與壓軸舞台。</small></span><b>→</b></a>
       </div>
     </section>
 
-    <section class="math-section" id="math-island">
-      <div class="section-heading"><div><span class="section-kicker">THE QUADRATIC ISLAND · REAL-TIME 3D</span><h2>開車探索二次方程式群島</h2><p>選擇目的島，握好方向盤，沿著海上道路親自開過去。</p></div><span class="island-badge">✦ 5 座知識島</span></div>
-      <DriveIsland />
-      <div class="design-notes"><article><b>場景設定</b><p>夜色海域中的群島與連接道路，駕駛車輛往返各座學習島。</p></article><article><b>3D 視覺</b><p>即時透視鏡頭、立體低多邊形地形、車輛、樹木、路燈與海面。</p></article><article><b>駕駛互動</b><p>使用 WASD／方向鍵或手機觸控按鈕加速、倒車、轉向並抵達目標。</p></article><article><b>學習動線</b><p>由方程式基本型出發，依序認識解、配方法、判別式與應用題。</p></article></div>
+    <section class="math-section" id="magic-islands">
+      <div class="section-heading"><div><span class="section-kicker">THE MAGIC ISLANDS · REAL-TIME 3D</span><h2>開車探索魔術群島</h2><p>選擇目的島，握好方向盤，親自開往魔術練習與演出現場。</p></div><span class="island-badge">✦ 5 座魔術島</span></div>
+      <DriveIsland @navigate="navigateFromIsland" />
+      <div class="design-notes"><article><b>場景設定</b><p>夜色海域中的魔術群島，以浮橋和發光道路連接各站。</p></article><article><b>3D 視覺</b><p>即時透視鏡頭、低多邊形海島，加入魔術帽、撲克牌、練習桌與劇院舞台。</p></article><article><b>駕駛互動</b><p>使用 WASD／方向鍵或手機觸控按鈕駕車、轉向並抵達指定島嶼。</p></article><article><b>探索動線</b><p>從魔術入門開始，前往讀心、控牌、舞台技巧，最後完成壓軸演出。</p></article></div>
     </section>
 
     <section class="table" id="table" aria-labelledby="table-heading"><div class="table-side"><span class="section-kicker">MAGIC PRACTICE</span><h2 id="table-heading">魔術練習桌</h2><p class="lead">挑選一個互動魔術，跟著提示試試你的觀察力。</p><TabBar v-model="active" :tabs="tricks" /></div><div class="table-main"><TrickSection v-for="t in tricks" v-show="active === t.id" :key="t.id" :id="t.id" :prefix="t.prefix" :title="t.title" :lead="t.lead" /></div></section>
     <section class="practice" id="practice"><span class="section-kicker">KEEP DISCOVERING</span><h2>繼續探索與練習</h2><div class="practice-grid"><div class="resources"><ResourceCard v-for="r in resources" :key="r.id" :title="r.title" :text="r.text" :href="r.href" :link-text="r.linkText" /></div><PracticeLog :moves="moves" /></div></section>
-    <section class="ask"><div><span class="section-kicker">ASK THE MAGICIAN</span><h2>有問題嗎？</h2><p class="lead">把想法寄給我們，或向魔法小幫手提問。</p></div><div class="ask-tools"><AskForm /><AskMagic /></div></section>
+    <section class="ask" id="ask"><div><span class="section-kicker">ASK THE MAGICIAN</span><h2>有問題嗎？</h2><p class="lead">把想法寄給我們，或向魔法小幫手提問。</p></div><div class="ask-tools"><AskForm /><AskMagic /></div></section>
   </main>
   <footer class="sitefooter"><div class="footer-inner">魔法島 · 在遊戲與好奇心之間，找到學習的樂趣。</div></footer>
 </template>
