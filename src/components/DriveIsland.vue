@@ -28,6 +28,7 @@ function onKeyDown(event) {
   const key = keyName(event.key.toLowerCase())
   if (!key || !active) return
   keys[key] = true
+  focused.value = true
   event.preventDefault()
 }
 function onKeyUp(event) {
@@ -89,7 +90,7 @@ function makeCar() {
   const lampMat=new THREE.MeshStandardMaterial({color:'#fff0b2',emissive:'#ffd875',emissiveIntensity:2})
   for(const x of [-.48,.48]){const lamp=new THREE.Mesh(new THREE.BoxGeometry(.28,.14,.06),lampMat);lamp.position.set(x,.75,-1.27);car.add(lamp)}
   const beacon=new THREE.Mesh(new THREE.SphereGeometry(.15,8,6),new THREE.MeshStandardMaterial({color:'#f4d57f',emissive:'#efc55e',emissiveIntensity:1.4}));beacon.position.set(0,1.58,.25);car.add(beacon)
-  car.position.set(positions[0][0]-4,.06,positions[0][1]+3)
+  car.position.set(positions[0][0]-4,1.06,positions[0][1]+3)
   scene.add(car)
 }
 
@@ -109,7 +110,7 @@ function setup(THREElib) {
   sea.rotation.x=-Math.PI/2; sea.position.y=-.35; sea.receiveShadow=true; scene.add(sea)
   const grid=new THREE.GridHelper(120,45,'#9de2d4','#8acbd0'); grid.position.y=-.27; grid.material.transparent=true; grid.material.opacity=.12; scene.add(grid)
   for(let i=0;i<islands.length;i++) makeIsland(i,positions[i])
-  const points=positions.map(([x,z])=>new THREE.Vector3(x,.1,z))
+  const points=positions.map(([x,z])=>new THREE.Vector3(x,1.12,z))
   const roadCurve=new THREE.CatmullRomCurve3(points)
   const road=new THREE.Mesh(new THREE.TubeGeometry(roadCurve,100,.24,8,false),new THREE.MeshStandardMaterial({color:'#f1d48f',emissive:'#c99449',emissiveIntensity:.5,roughness:.55}))
   road.receiveShadow=true; scene.add(road)
@@ -117,7 +118,7 @@ function setup(THREElib) {
   // Decorative floating lanterns mark the route between lessons.
   for(let i=0;i<15;i++){
     const p=roadCurve.getPoint(i/14), orb=new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),new THREE.MeshBasicMaterial({color:'#fff0b8'}))
-    orb.position.copy(p);orb.position.y=.37;scene.add(orb)
+    orb.position.copy(p);orb.position.y=1.39;scene.add(orb)
   }
   makeCar()
   resize()
